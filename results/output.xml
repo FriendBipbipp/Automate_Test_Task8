@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.4.1 (Python 3.13.2 on win32)" generated="2026-02-18T01:48:18.102182" rpa="false" schemaversion="5">
+<suite id="s1" name="TC008" source="D:\Automate_Test_Task8\robot_test\TC008">
+<suite id="s1-s1" name="Open" source="D:\Automate_Test_Task8\robot_test\TC008\open.robot">
+<test id="s1-s1-t1" name="Manage Contact And Verify On SOS" line="6">
+<kw name="Open Browser To Login Page" owner="resource">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-02-18T01:48:18.286742" level="INFO">Opening browser 'chrome' to base url 'https://csse0269.cpkku.com/login'.</msg>
+<arg>${LOGIN URL}</arg>
+<arg>${BROWSER}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-02-18T01:48:18.286543" elapsed="1.571275"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2026-02-18T01:48:19.857997" elapsed="0.056158"/>
+</kw>
+<kw name="Set Selenium Speed" owner="SeleniumLibrary">
+<arg>${DELAY}</arg>
+<doc>Sets the delay that is waited after each Selenium command.</doc>
+<status status="PASS" start="2026-02-18T01:48:19.914481" elapsed="0.000440"/>
+</kw>
+<kw name="Login Page Should Be Open" owner="resource">
+<kw name="Title Should Be" owner="SeleniumLibrary">
+<msg time="2026-02-18T01:48:20.428768" level="INFO">Page title is 'ไปนำแหน่'.</msg>
+<arg>ไปนำแหน่</arg>
+<doc>Verifies that the current page title equals ``title``.</doc>
+<status status="PASS" start="2026-02-18T01:48:19.915943" elapsed="0.512943"/>
+</kw>
+<status status="PASS" start="2026-02-18T01:48:19.915224" elapsed="0.513751"/>
+</kw>
+<status status="PASS" start="2026-02-18T01:48:18.286063" elapsed="2.142956"/>
+</kw>
+<kw name="Input Username" owner="resource">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-02-18T01:48:20.430387" level="INFO">Typing text 'admin1' into text field 'id:identifier'.</msg>
+<arg>id:identifier</arg>
+<arg>${username}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-02-18T01:48:20.430133" elapsed="1.646387"/>
+</kw>
+<arg>admin1</arg>
+<status status="PASS" start="2026-02-18T01:48:20.429880" elapsed="1.647000"/>
+</kw>
+<kw name="Input Password" owner="resource">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-02-18T01:48:22.079626" level="INFO">Typing text '12345678' into text field 'id:password'.</msg>
+<arg>id:password</arg>
+<arg>${password}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-02-18T01:48:22.078743" elapsed="1.647927"/>
+</kw>
+<arg>12345678</arg>
+<status status="PASS" start="2026-02-18T01:48:22.077928" elapsed="1.649137"/>
+</kw>
+<kw name="Submit Login" owner="resource">
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-02-18T01:48:23.730172" level="INFO">Clicking button 'xpath://button[@type="submit"]'.</msg>
+<arg>xpath://button[@type="submit"]</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-02-18T01:48:23.729682" elapsed="2.624961"/>
+</kw>
+<status status="PASS" start="2026-02-18T01:48:23.728988" elapsed="2.625946"/>
+</kw>
+<kw name="Click My Account Menu" owner="resource">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>xpath://*[contains(text(), 'admin1') or contains(text(), 'user12')]</arg>
+<arg>timeout=15s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-02-18T01:48:26.356701" elapsed="1.041655"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-02-18T01:48:27.399399" level="INFO">Clicking element 'xpath://*[contains(text(), 'admin1') or contains(text(), 'user12')]'.</msg>
+<arg>xpath://*[contains(text(), 'admin1') or contains(text(), 'user12')]</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-02-18T01:48:27.398886" elapsed="1.115700"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2026-02-18T01:48:29.516561" level="INFO">Slept 1 second.</msg>
+<arg>1s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2026-02-18T01:48:28.515086" elapsed="1.001863"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>บัญชีของฉัน</arg>
+<arg>timeout=10s</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2026-02-18T01:48:29.517373" elapsed="0.527917"/>
+</kw>
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<msg time="2026-02-18T01:48:30.047307" level="INFO">Executing JavaScript:
+document.evaluate("//*[contains(text(), 'บัญชี of ฉัน') or contains(., 'บัญชีของฉัน')]", document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue.click();
+Without any arguments.</msg>
+<arg>document.evaluate("//*[contains(text(), 'บัญชี of ฉัน') or contains(., 'บัญชีของฉัน')]", document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue.click();</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="PASS" start="2026-02-18T01:48:30.045828" elapsed="0.518895"/>
+</kw>
+<status status="PASS" start="2026-02-18T01:48:26.356063" elapsed="4.209012"/>
+</kw>
+<kw name="Go To Manage Emergency Contact" owner="resource">
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<msg time="2026-02-18T01:48:46.413203" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-2.png"&gt;&lt;img src="selenium-screenshot-2.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2026-02-18T01:48:46.413670" level="FAIL">Text 'การจัดการบัญชี' did not appear in 15 seconds.</msg>
+<arg>การจัดการบัญชี</arg>
+<arg>timeout=15s</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="FAIL" start="2026-02-18T01:48:30.567625" elapsed="15.852880">Text 'การจัดการบัญชี' did not appear in 15 seconds.</status>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>xpath://*[contains(text(), 'จัดการเบอร์ติดต่อฉุกเฉิน')]</arg>
+<arg>timeout=10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="NOT RUN" start="2026-02-18T01:48:46.421102" elapsed="0.000105"/>
+</kw>
+<kw name="Scroll Element Into View" owner="SeleniumLibrary">
+<arg>xpath://*[contains(text(), 'จัดการเบอร์ติดต่อฉุกเฉิน')]</arg>
+<doc>Scrolls the element identified by ``locator`` into view.</doc>
+<status status="NOT RUN" start="2026-02-18T01:48:46.421506" elapsed="0.000072"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<arg>xpath://*[contains(text(), 'จัดการเบอร์ติดต่อฉุกเฉิน')]</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="NOT RUN" start="2026-02-18T01:48:46.422375" elapsed="0.000114"/>
+</kw>
+<status status="FAIL" start="2026-02-18T01:48:30.566972" elapsed="15.855874">Text 'การจัดการบัญชี' did not appear in 15 seconds.</status>
+</kw>
+<kw name="Input New Emergency Contact Name">
+<arg>คุณแม่</arg>
+<status status="NOT RUN" start="2026-02-18T01:48:46.424622" elapsed="0.000108"/>
+</kw>
+<kw name="Input New Emergency Contact Phone">
+<arg>0812345678</arg>
+<status status="NOT RUN" start="2026-02-18T01:48:46.425212" elapsed="0.000089"/>
+</kw>
+<kw name="Submit Add Contact">
+<status status="NOT RUN" start="2026-02-18T01:48:46.425722" elapsed="0.000071"/>
+</kw>
+<kw name="Go To SOS Page" owner="resource">
+<status status="NOT RUN" start="2026-02-18T01:48:46.427806" elapsed="0.000107"/>
+</kw>
+<kw name="Verify Emergency Number In SOS" owner="resource">
+<arg>คุณแม่</arg>
+<arg>0812345678</arg>
+<status status="NOT RUN" start="2026-02-18T01:48:46.428412" elapsed="0.000341"/>
+</kw>
+<kw name="Close Browser" owner="SeleniumLibrary" type="TEARDOWN">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-02-18T01:48:46.429495" elapsed="2.992429"/>
+</kw>
+<doc>ทดสอบเพิ่มเบอร์แล้วไปเช็คที่หน้า SOS</doc>
+<status status="FAIL" start="2026-02-18T01:48:18.285156" elapsed="31.137264">Text 'การจัดการบัญชี' did not appear in 15 seconds.</status>
+</test>
+<doc>Test case สำหรับการจัดการเบอร์และตรวจสอบในหน้า SOS</doc>
+<status status="FAIL" start="2026-02-18T01:48:18.132062" elapsed="31.291782"/>
+</suite>
+<status status="FAIL" start="2026-02-18T01:48:18.103525" elapsed="31.322184"/>
+</suite>
+<statistics>
+<total>
+<stat pass="0" fail="1" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="TC008" id="s1" pass="0" fail="1" skip="0">TC008</stat>
+<stat name="Open" id="s1-s1" pass="0" fail="1" skip="0">TC008.Open</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>
